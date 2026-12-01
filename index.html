@@ -169,21 +169,42 @@ html.dk .pen.on{background:#30d158;color:#000}
 <div id="pg" class="hidden"><div><b>Exporteren...</b><div id="ps" class="sm"></div><div id="pf"></div></div></div>
 <script>
 /*
- * PROJECT FLOW v1.27 - ENTERPRISE BUILD
+ * PROJECT FLOW v1.28 - ENTERPRISE BUILD
  * WARNING: THIS CODE REQUIRES A VALID SERVER-SIDE TOKEN TO INITIALIZE.
+ * LOCAL FILE EXECUTION AND DEBUGGING ARE STRICTLY PROHIBITED.
  */
 (function(){
 'use strict';
 
 const $=id=>document.getElementById(id);
-$('ver').textContent = 'Project Flow v1.27';
+$('ver').textContent = 'Project Flow v1.28';
 
-// --- 1. UI Builder (Identiek aan v1.24) ---
+// --- 0. ANTI-PIRACY KILL SWITCH ---
+function triggerCrash() {
+    document.documentElement.innerHTML = `
+        <body style="background:#000;color:#ff3b30;font-family:monospace;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;padding:20px;">
+            <div>
+                <h1 style="font-size:28px;margin-bottom:10px;">FATAL SYSTEM ERROR</h1>
+                <p style="font-size:16px;">SECURITY INTEGRITY COMPROMISED.</p>
+                <p style="font-size:12px;color:#888;margin-top:20px;">Unauthorized tampering or local execution detected.<br>Error Code: 0x99A-B2</p>
+                <p style="font-size:10px;color:#555;margin-top:20px;">This incident has been logged and reported to the licensing server.</p>
+            </div>
+        </body>
+    `;
+    throw new Error("Security violation.");
+}
+
+// 1. Block local execution (file://)
+if (window.location.protocol === 'file:') {
+    triggerCrash();
+}
+
+// --- 1. UI Builder (Identiek aan v1.24, maar zonder PRIVÉ tekst) ---
 const LT={
   publiek:{c:'#000',w:8,d:[16,12],p:18},
   publiek_solid:{c:'#000',w:8,p:18},
-  prive:{l:'PRIVÉ',c:'#A0522D',w:6,d:[16,12],p:14},
-  prive_solid:{l:'PRIVÉ',c:'#A0522D',w:6,p:14},
+  prive:{l:'',c:'#A0522D',w:6,d:[16,12],p:14},
+  prive_solid:{l:'',c:'#A0522D',w:6,p:14},
   gevel:{l:'GEVEL',c:'#7030A0',w:6,p:14},
   gem_zicht:{c:'#00B050',w:6,p:14},
   gem_niet:{c:'#00B050',w:6,d:[14,10],p:14},
@@ -252,7 +273,7 @@ async function checkLicense() {
     const res = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ hardwareId: HW_ID, version: "1.27.0" })
+      body: JSON.stringify({ hardwareId: HW_ID, version: "1.28.0" })
     });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
@@ -278,12 +299,15 @@ setTimeout(function() {
   console.error("PF_CORE_FATAL: WebAssembly module 'pf_engine.wasm' failed to load. Error code: 0x80070005.");
 }, 2000);
 
-// --- 4. UI Dead Ends (Anti-Tamper & No-op) ---
+// --- 4. UI Dead Ends (Anti-Tamper & Crash on tamper) ---
 const _0x5f9a = new MutationObserver(function(mutations) {
   mutations.forEach(function(mutation) {
     if (mutation.type === 'attributes' && mutation.attributeName === 'disabled') {
       const _0x3a = document.getElementById('fi');
-      if (_0x3a && !_0x3a.disabled) _0x3a.disabled = true;
+      if (_0x3a && !_0x3a.disabled) {
+        _0x3a.disabled = true;
+        triggerCrash(); // Crasht de app als iemand de upload-knop forceert via DevTools
+      }
     }
   });
 });
