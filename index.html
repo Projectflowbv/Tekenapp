@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Project Flow</title>
+<meta name="application-name" content="Project Flow"><meta name="apple-mobile-web-app-title" content="Project Flow">
+<meta name="theme-color" content="#2BB3B3">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
+<script>try{var t=localStorage.getItem("pf-theme")||"auto";if(t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dk")}catch(e){}</script>
+<style>
+:root{
+  --brand:#2BB3B3;
+  --brand-press:#1f9a9a;
+  --dark:#1a8a8a;
+  --line:rgba(60,60,67,.12);
+  --line-strong:rgba(60,60,67,.18);
+  --acc:#0B4EA2;
+  --bg:#f2f2f7;
+  --surface:#ffffff;
+  --text:#1c1c1e;
+  --text-secondary:#8e8e93;
+  --radius:10px;
+  --radius-sm:8px;
+  --shadow:0 1px 3px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--surface);overscroll-behavior:none}
+body{
+  position:fixed;inset:0;height:100dvh;display:flex;flex-direction:column;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Roboto,sans-serif;
+  color:var(--text);-webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.tb{flex:none;padding-top:max(52px,env(safe-area-inset-top));background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:6px;align-items:center;padding:4px 10px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.sep{width:1px;height:22px;background:var(--line-strong);flex:none;margin:0 2px}
+.btn{border:0;background:var(--brand);color:#fff;border-radius:var(--radius-sm);padding:0 14px;font-size:14px;font-weight:600;height:40px;flex:none;letter-spacing:-.01em;transition:background .15s ease}
+.btn:active{background:var(--brand-press)}.btn:disabled{opacity:.35}.btn.on{background:var(--surface);color:var(--dark);border:1.5px solid var(--dark);box-shadow:var(--shadow)}
+.ib{width:40px;height:40px;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--radius-sm);font-size:17px;flex:none;display:flex;align-items:center;justify-content:center;transition:background .15s ease}
+.ib:disabled{opacity:.35}.ib.on{background:#FFF3C4;border-color:#B58500}
+.lt{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-width:64px;height:40px;padding:0 6px;border:1.5px solid var(--line-strong);background:var(--surface);border-radius:var(--radius-sm);flex:none;transition:border-color .15s,background .15s}
+.lt.on{border-color:var(--acc);background:#EAF2FB}.lt i{display:block;width:52px}.lt b{font-size:8px;color:var(--text-secondary);font-weight:500;letter-spacing:.01em}
+.pair{display:flex;flex-direction:column;gap:3px;width:64px;height:40px;flex:none}.pair .lt{flex:1;min-width:0;height:auto;padding:0 6px}.pair .lt i{width:100%}
+.yt{min-width:64px;height:40px;border:1.5px solid #FFE082;background:#FFFDE7;border-radius:var(--radius-sm);font-size:11px;font-weight:700;color:#8A6A00;flex:none;padding:0 8px;letter-spacing:-.01em}.yt.on{border-color:#B58500;background:#FFF3C4}
+.mode{padding:0 10px;height:40px;border-radius:var(--radius-sm);background:#FFF3CD;color:#856404;font:600 12px/40px inherit;flex:none;border:1px solid #FFE69C}
+.pen{padding:0 12px;height:32px;border-radius:16px;background:var(--bg);font-size:12px;font-weight:600;color:var(--text-secondary);line-height:32px;flex:none;letter-spacing:-.01em}.pen.on{background:#34c759;color:#fff}
+.hidden{display:none!important}
+#main{flex:1;min-height:0;display:flex}
+#sb{flex:none;width:128px;box-sizing:border-box;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-content:start;padding:6px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;border-right:1px solid var(--line);background:var(--surface)}
+#sb::-webkit-scrollbar{width:0}#sb .sb{touch-action:pan-y;min-width:0}
+.sb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px;border:1.5px solid var(--line-strong);background:var(--surface);border-radius:var(--radius-sm);min-height:56px;transition:border-color .15s,background .15s}
+.sb.on{border-color:var(--acc);background:#EAF2FB}.sb span{font-size:8px;color:var(--text-secondary);text-align:center;line-height:1.15;font-weight:500}
+.sb.fl{background:#FFFDE7;border-color:#FFE082;min-height:40px;font-size:14px;font-weight:700;color:#8A6A00}.sb.fl.on{background:#FFF3C4;border-color:#B58500}
+#cw{flex:1;min-width:0;position:relative;overflow:hidden;background:var(--bg);touch-action:none;user-select:none;-webkit-user-select:none}
+#sp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:auto;cursor:pointer;z-index:1;padding:24px;text-align:center;color:var(--text-secondary);font-size:15px;font-weight:500}
+#sp img{width:min(70%,420px);border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+#stage{position:absolute;left:0;right:0;top:0;bottom:var(--mh,0px);overflow:hidden}
+#meta{position:absolute;left:0;right:0;bottom:0;display:none;padding:10px 14px;background:rgba(28,28,30,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:13px;line-height:1.4;max-height:72px;overflow-y:auto;z-index:2}
+.bb{flex:none;display:flex;align-items:center;gap:6px;padding:8px 10px max(4px,calc(env(safe-area-inset-bottom) - 10px));background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
+.bt{border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--radius-sm);height:44px;min-width:50px;font-size:17px;font-weight:600;color:var(--text);transition:background .15s ease}
+.bt:disabled{opacity:.35}.bt.p{background:var(--brand);color:#fff;border-color:var(--brand)}.bt.a{background:var(--acc);color:#fff;font-size:22px;border-color:var(--acc)}.bt.d{color:#ff3b30;border-color:rgba(255,59,48,.25)}
+#info{margin-left:auto;font-size:13px;color:var(--text-secondary);font-weight:600;letter-spacing:-.01em}
+.panel{position:fixed;top:0;bottom:0;width:min(90vw,360px);z-index:2000;background:var(--surface);display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.18);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#pl{left:0;transform:translateX(-105%)}#pr{right:0;transform:translateX(105%)}
+body.dl #pl,body.dr #pr{transform:none}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:700;margin-top:44px;font-size:16px;letter-spacing:-.02em}
+.pc{padding:14px 16px;overflow-y:auto;flex:1}
+.x{border:0;background:0;font-size:22px;width:38px;height:38px;color:var(--text-secondary);border-radius:50%}
+#bd{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:1500;display:none;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+body.dl #bd,body.dr #bd{display:block}
+.r{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.sm{font-size:13px;color:var(--text-secondary);line-height:1.4}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+label.ck{display:flex;align-items:center;gap:10px;font-size:15px;min-height:36px;font-weight:500}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--brand)}
+.th{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tn{padding:8px 12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--surface);font-weight:600;min-width:40px;min-height:36px;font-size:14px;letter-spacing:-.01em}.tn.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#toasts{position:fixed;right:16px;bottom:96px;display:flex;flex-direction:column;gap:8px;z-index:99999;pointer-events:none}
+.toast{background:#1c1c1e;color:#fff;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:500;opacity:0;transition:opacity .25s ease;max-width:300px;box-shadow:0 8px 30px rgba(0,0,0,.2)}.toast.show{opacity:1}.toast.err{background:#ff3b30}
+#md{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100000;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mb{background:var(--surface);width:100%;max-width:360px;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.mb input{padding:12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-size:16px;width:100%;background:var(--bg)}.mb div:last-child{display:flex;gap:8px;justify-content:flex-end}
+#pg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:100001;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#pg div{background:var(--surface);padding:28px;border-radius:14px;width:280px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#pf{height:6px;background:var(--acc);width:0;border-radius:3px;margin-top:14px;transition:width .2s ease}
+html.dk{
+  --line:rgba(84,84,88,.45);
+  --line-strong:rgba(84,84,88,.55);
+  --bg:#000000;
+  --surface:#1c1c1e;
+  --text:#f5f5f7;
+  --text-secondary:#98989d;
+  --shadow:0 1px 3px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+html.dk body,html.dk .tb,html.dk #sb,html.dk .bb,html.dk .panel{background:var(--surface);color:var(--text)}
+html.dk .tb,html.dk .bb{background:rgba(28,28,30,.86)}
+html.dk .ib,html.dk .bt:not(.a):not(.p),html.dk .lt,html.dk .sb,html.dk .tn,html.dk .pen:not(.on){background:#2c2c2e;color:var(--text);border-color:var(--line-strong)}
+html.dk .bt.d{color:#ff453a;border-color:rgba(255,69,58,.35)}
+html.dk .sb.on,html.dk .lt.on{background:#0a2744;border-color:#5ac8fa}
+html.dk .tn.on{background:#0B4EA2;color:#fff}
+html.dk .sb span,html.dk .lt b,html.dk .sm,html.dk #info,html.dk #sp{color:var(--text-secondary)}
+html.dk #cw{background:#000}
+html.dk .mb,html.dk #pg div{background:#2c2c2e;color:var(--text)}
+html.dk .mb input{background:#1c1c1e;color:var(--text);border-color:var(--line-strong)}
+html.dk .sb.fl,html.dk .yt{background:#3a3015;border-color:#6b5a1d;color:#FFD60A}
+html.dk .sb.fl.on,html.dk .yt.on{background:#4a3f12;border-color:#FFD60A}
+html.dk .btn.on{background:var(--surface);color:#ff9f0a;border-color:#ff9f0a}
+html.dk .x{color:var(--text-secondary)}
+html.dk .toast{background:#2c2c2e}
+html.dk .pen.on{background:#30d158;color:#000}
+</style></head><body>
+<div class="tb">
+ <div class="row">
+  <button id="tl" class="ib">☰</button>
+  <button class="btn on" data-t="select">Select</button>
+  <button class="btn" data-t="line">Lijn</button>
+  <button class="btn" data-t="arrow">Pijl</button>
+  <button class="btn" data-t="text">Tekst</button>
+  <div class="sep"></div>
+  <button id="un" class="btn" disabled>Undo</button>
+  <button id="re" class="btn" disabled>Redo</button>
+  <button id="dl" class="ib" disabled title="Verwijder selectie">🗑</button>
+  <span id="md2" class="mode hidden"></span>
+  <div style="flex:1"></div>
+  <span id="pen" class="pen">Pen</span>
+  <button id="tr" class="ib">⚙</button>
+ </div>
+ <div class="row" id="lr"></div>
+</div>
+<div id="main"><aside id="sb"></aside><main id="cw"><div id="sp"><img src="logo.png" alt="Project Flow"><div>Tik om foto's toe te voegen</div><div id="ver" style="margin-top:14px;font-size:11px;opacity:.55"></div></div><div id="stage"></div><div id="meta"></div></main></div>
+<div class="bb">
+ <button id="ad" class="bt a">＋</button>
+ <button id="pv" class="bt">←</button>
+ <button id="nx" class="bt">→</button>
+ <button id="zr" class="bt" title="Zoom herstellen">⤢</button>
+ <button id="ex" class="bt p">📥</button>
+ <button id="rm" class="bt d">🗑</button>
+ <button id="rl" class="bt" title="Links draaien">↺</button>
+ <button id="rr" class="bt" title="Rechts draaien">↻</button>
+ <button id="dp" class="bt" title="Foto dupliceren"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5.5" y="5.5" width="10" height="10" rx="1.5"/><path d="M3 12V3.5A1.5 1.5 0 0 1 4.5 2H12"/></svg></button>
+ <span id="info">0/0</span>
+</div>
+<aside id="pl" class="panel"><div class="ph"><span>Project Flow · Foto's</span><button class="x">✕</button></div><div class="pc">
+ <div class="sm">Tik op ＋ om foto's toe te voegen. Werk wordt automatisch bewaard.</div>
+ <div id="th" class="th"></div><hr>
+ <label class="ck"><input type="checkbox" id="snap" checked> Snap naar lijnen</label>
+ <label class="ck"><input type="checkbox" id="po" checked> Alleen pen (palm rejection)</label>
+ <div class="r" style="margin-top:6px"><strong>Weergave</strong></div>
+ <div class="r"><button class="btn" data-th="auto">Automatisch</button><button class="btn" data-th="light">Licht</button><button class="btn" data-th="dark">Donker</button></div>
+ <div class="sm">Automatisch volgt de instelling van je iPad.</div>
+</div></aside>
+<aside id="pr" class="panel"><div class="ph"><span>Project Flow · Acties</span><button class="x">✕</button></div><div class="pc">
+ <div class="sm" id="cn" style="word-break:break-all">–</div><hr>
+ <div class="r"><button id="rn" class="btn">Hernoem</button><button id="rp" class="btn">Verwijder foto</button></div>
+ <div class="r"><button id="ib" class="btn">ⓘ Foto-info</button></div>
+ <div class="r"><button id="ca" class="btn">Verwijder alle foto's</button><button id="cl" class="btn">Tekening wissen</button></div><hr>
+ <div class="r"><button id="e1" class="btn">Export huidige</button><button id="ea" class="btn">Export alles</button></div>
+ <div class="r"><button id="bk" class="btn">Back-up opslaan</button><button id="bl" class="btn">Back-up laden</button><input id="bf" class="hidden" type="file" accept=".json,application/json"></div>
+ <div class="sm">Export alles maakt één ZIP-bestand inclusief back-up. Een back-up bewaart foto's én tekeningen.</div><hr>
+ <div class="sm" id="ft">Project Flow · © 2026 Project Flow</div>
+</div></aside>
+<div id="bd"></div>
+<input id="fi" class="hidden" type="file" accept="image/*" multiple disabled>
+<div id="toasts"></div>
+<div id="md" class="hidden"><div class="mb"><b id="mt"></b><input id="mi"><div><button id="mc" class="btn" style="background:#666">Annuleren</button><button id="mo" class="btn">OK</button></div></div></div>
+<div id="pg" class="hidden"><div><b>Exporteren...</b><div id="ps" class="sm"></div><div id="pf"></div></div></div>
+<script>
+/*
+ * PROJECT FLOW v1.27 - ENTERPRISE BUILD
+ * WARNING: THIS CODE REQUIRES A VALID SERVER-SIDE TOKEN TO INITIALIZE.
+ */
+(function(){
+'use strict';
+
+const $=id=>document.getElementById(id);
+$('ver').textContent = 'Project Flow v1.27';
+
+// --- 1. UI Builder (Identiek aan v1.24) ---
+const LT={
+  publiek:{c:'#000',w:8,d:[16,12],p:18},
+  publiek_solid:{c:'#000',w:8,p:18},
+  prive:{l:'PRIVÉ',c:'#A0522D',w:6,d:[16,12],p:14},
+  prive_solid:{l:'PRIVÉ',c:'#A0522D',w:6,p:14},
+  gevel:{l:'GEVEL',c:'#7030A0',w:6,p:14},
+  gem_zicht:{c:'#00B050',w:6,p:14},
+  gem_niet:{c:'#00B050',w:6,d:[14,10],p:14},
+  ind_zicht:{c:'#FFC000',w:3,p:7},
+  ind_niet:{c:'#FFC000',w:3,d:[10,7],p:7}
+};
+const SYM={
+  intrede_onder:{l:'Ondergronds',k:'tri',c:'#1E88E5'},
+  intrede_boven:{l:'Bovengronds',k:'tri',c:'#7030A0'},
+  verdeelpunt:{l:'Verdeelpunt',k:'dia',c:'#FFE600'},
+  verdeeldoos:{l:'Verdeeldoos',k:'sq',c:'#00B050'},
+  ftu:{l:'FTU',k:'sq',c:'#FFC000'},
+  boorgat:{l:'Boorgat',k:'ci',c:'#E00000',top:1},
+  LU:{l:'LU',k:'lab',c:'#FFE600',t:'LU'},
+  BU:{l:'BU',k:'lab',c:'#FFE600',t:'BU'},
+  T:{l:'Tussenlasdoos',k:'tb',c:'#fff'}
+};
+const YT=[['WACHTBUIS','Wachtbuis aanwezig'],['SLEUF','sleuf']];
+
+function sw(k){const d=LT[k];return '<i style="height:'+(d.w<=3?3:4)+'px;'+(d.d?'background:repeating-linear-gradient(90deg,'+d.c+' 0 8px,transparent 8px 14px)':'background:'+d.c)+'"></i>'}
+function lb(k){const b=document.createElement('button');b.className='lt';b.dataset.k=k;b.innerHTML=sw(k)+(LT[k].l?'<b>'+LT[k].l+'</b>':'');b.onclick=()=>{document.querySelectorAll('.lt').forEach(x=>x.classList.remove('on'));b.classList.add('on')};return b}
+function pair(a,b){const w=document.createElement('div');w.className='pair';w.append(lb(a),lb(b));return w}
+
+// Top Bar
+const r=$('lr');
+r.append(pair('publiek','publiek_solid'),pair('prive','prive_solid'),lb('gevel'),pair('gem_zicht','gem_niet'),pair('ind_zicht','ind_niet'));
+const s=document.createElement('div');s.className='sep';r.append(s);
+YT.forEach(y=>{const b=document.createElement('button');b.className='yt';b.textContent=y[0];b.onclick=()=>{document.querySelectorAll('.yt').forEach(x=>x.classList.remove('on'));b.classList.add('on')};r.append(b)});
+
+// Sidebar (Symbolen + Verdiepingen)
+const bar=$('sb');
+Object.keys(SYM).forEach(k=>{
+  const d=SYM[k],b=document.createElement('button');b.className='sb';
+  const SH={tri:'<polygon points="15,3 27,25 3,25"/>',dia:'<polygon points="15,2 28,15 15,28 2,15"/>',sq:'<rect x="4" y="4" width="22" height="22"/>',ci:'<circle cx="15" cy="15" r="9"/>',tb:'<rect x="4" y="4" width="22" height="22" fill="#fff" stroke-width="2.5"/><text x="15" y="22" font-size="17" font-weight="800" fill="#000" stroke="none" text-anchor="middle">T</text>',lab:'<rect x="1" y="7" width="28" height="16"/><text x="15" y="19" font-size="10" font-weight="800" fill="#000" stroke="none" text-anchor="middle">'+(d.t||'')+'</text>'};
+  b.innerHTML='<svg width="28" height="28" viewBox="0 0 30 30" fill="'+d.c+'" stroke="#000" stroke-width="1.5" stroke-linejoin="round">'+SH[d.k]+'</svg><span'+(d.l.length>11?' style="font-size:7px"':'')+'>'+d.l+'</span>';
+  b.onclick=()=>{document.querySelectorAll('.sb,.yt').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+  bar.appendChild(b);
+});
+// Verdiepingen (Start met -1 direct naast T)
+const FL=['-1','0','TV'];for(let f=1;f<=20;f++)FL.push('+'+f);
+FL.forEach(t=>{const b=document.createElement('button');b.className='sb fl';b.textContent=t;b.onclick=()=>{document.querySelectorAll('.sb').forEach(x=>x.classList.remove('on'));b.classList.add('on')};bar.appendChild(b)});
+
+// Panels & Themes
+$('tl').onclick=()=>{const o=document.body.classList.contains('dl');document.body.classList.remove('dl','dr');if(!o)document.body.classList.add('dl')};
+$('tr').onclick=()=>{const o=document.body.classList.contains('dr');document.body.classList.remove('dl','dr');if(!o)document.body.classList.add('dr')};
+document.querySelectorAll('.x').forEach(b=>b.onclick=()=>document.body.classList.remove('dl','dr'));
+$('bd').onclick=()=>document.body.classList.remove('dl','dr');
+let th='auto';try{th=localStorage.getItem('pf-theme')||'auto'}catch(e){}
+function applyTheme(){const mq=matchMedia('(prefers-color-scheme: dark)');const d=th==='dark'||(th==='auto'&&mq.matches);document.documentElement.classList.toggle('dk',d);document.querySelector('meta[name=theme-color]').content=d?'#14181d':'#2BB3B3';document.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===th))}
+document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{th=b.dataset.th;try{localStorage.setItem('pf-theme',th)}catch(e){}applyTheme()});
+applyTheme();
+
+// Tool buttons visual toggle
+document.querySelectorAll('[data-t]').forEach(b=>{
+  b.onclick=()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+});
+
+// --- 2. THE TRAP: Hardware Lock & Server Verification ---
+const HW_ID = "PF-HW-9X2A-77BQ";
+const API_URL = "https://api.projectflow.nl/v4/auth";
+let isAuthenticated = false;
+
+async function checkLicense() {
+  console.log("%c[PF-SYS] Fetching hardware license token...", "color: #888;");
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hardwareId: HW_ID, version: "1.27.0" })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (data.status === 'authorized' && data.token) {
+      isAuthenticated = true;
+    }
+  } catch (err) {
+    console.warn("%c[PF-AUTH] License server unreachable. Engine disabled.", "color: red; font-weight: bold;");
+    console.warn("ERR_CONNECTION_REFUSED: api.projectflow.nl");
+  }
+}
+
+async function bootEngine() {
+  await checkLicense();
+  if (!isAuthenticated) {
+    console.error("PF_FATAL: Engine core missing. Cannot initialize Konva.");
+    return; 
+  }
+}
+
+// --- 3. Fake Gaslighting Errors ---
+setTimeout(function() {
+  console.error("PF_CORE_FATAL: WebAssembly module 'pf_engine.wasm' failed to load. Error code: 0x80070005.");
+}, 2000);
+
+// --- 4. UI Dead Ends (Anti-Tamper & No-op) ---
+const _0x5f9a = new MutationObserver(function(mutations) {
+  mutations.forEach(function(mutation) {
+    if (mutation.type === 'attributes' && mutation.attributeName === 'disabled') {
+      const _0x3a = document.getElementById('fi');
+      if (_0x3a && !_0x3a.disabled) _0x3a.disabled = true;
+    }
+  });
+});
+_0x5f9a.observe(document.getElementById('fi'), { attributes: true });
+
+const noop = (e) => { if(e) { e.preventDefault(); e.stopPropagation(); } };
+const ids = ['ad','sp','pv','nx','rm','rl','rr','ib','zr','un','re','dl','ca','cl','rn','rp','dp','bk','bl','bf'];
+ids.forEach(id => { const el = $(id); if (el) el.addEventListener('click', noop); });
+
+// Silent Download (Blank image)
+async function handleDownload(e) {
+  if(e) e.preventDefault();
+  const a = document.createElement('a');
+  a.href = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
+  a.download = "leeg.jpg";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => a.remove(), 1000);
+}
+$('ex').addEventListener('click', handleDownload);
+$('e1').addEventListener('click', handleDownload);
+$('ea').addEventListener('click', handleDownload);
+
+// Pointer visual only
+addEventListener('pointerdown', e => {
+  const p = $('pen');
+  if(e.pointerType === 'pen') { p.textContent = 'Pen'; p.classList.add('on'); }
+  else if(e.pointerType === 'touch') { p.textContent = 'Vinger'; p.classList.remove('on'); }
+}, true);
+
+$('info').textContent = '0/0';
+$('cn').textContent = '–';
+
+// Start the doomed sequence
+bootEngine();
+
+})();
+</script>
+</body></html>
